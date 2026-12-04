@@ -52,7 +52,7 @@ export default function Home() {
             </div>
             <div className="card-caption">
               <div className="card-title">Workout Timer App</div>
-              <div className="card-desc">Designed &amp; vibe-coded an app, now live on the App Store</div>
+              <div className="card-desc">Designed and built an app, now live on the App Store</div>
             </div>
           </Link>
 
@@ -102,7 +102,7 @@ export default function Home() {
             </div>
             <div className="card-caption">
               <div className="card-title">Leaderboard App</div>
-              <div className="card-desc">Used an AI-first workflow to build a leaderboard for a competition</div>
+              <div className="card-desc">Designed and built a live leaderboard for a gym competition</div>
             </div>
           </Link>
         </div>
@@ -113,8 +113,9 @@ export default function Home() {
         <div className="rev">
           <h2 className="about-heading">About<br /><em>Me</em></h2>
           <div className="about-body">
-            <p>Formerly a UX Writer, now a <strong>Product Designer and vibe-coder</strong>. I use design, code, and content to solve problems from end-to-end.</p>
-            <p>Based in Toronto. In my spare time I coach cross-training, bike around, drink coffee, and read. Some favourites below.</p>
+            <p>I&rsquo;m a Toronto-based <strong>product designer</strong> with a background in <strong>UX writing and content design</strong>. I bring design, code and content together to create digital experiences that are thoughtful, useful and easy to understand.</p>
+            <p>I enjoy figuring out how things work, finding better ways to solve problems and bringing ideas to life. Lately, I&rsquo;ve also been exploring how AI tools can help me move from an idea to a working product.</p>
+            <p>In my spare time I coach cross-training, bike around, drink coffee, and read. Some favourites below.</p>
           </div>
 
           <div className="reading-label">What I am reading now</div>
@@ -157,16 +158,6 @@ export default function Home() {
             <Image src="/images/erik.png" alt="Erik Lachapelle" fill style={{ objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.85 }} />
           </div>
           <div className="photo-caption">Erik Lachapelle — Toronto</div>
-          <div className="photo-stats">
-            <div className="photo-stat">
-              <div className="photo-stat-label">Projects</div>
-              <div className="photo-stat-val counter" data-target="40" data-suffix="+">0</div>
-            </div>
-            <div className="photo-stat">
-              <div className="photo-stat-label">Years</div>
-              <div className="photo-stat-val counter" data-target="6" data-suffix="">0</div>
-            </div>
-          </div>
           <div className="readout-strip">
             <div className="readout-row"><span className="readout-key">Discipline</span><span className="readout-val">Product Design</span></div>
             <div className="readout-row"><span className="readout-key">Location</span><span className="readout-val">YYZ / Remote</span></div>

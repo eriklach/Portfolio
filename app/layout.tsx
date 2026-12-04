@@ -5,8 +5,8 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'Erik Lachapelle — Product Designer & AI Magician',
-  description: 'Portfolio of Erik Lachapelle, Product Designer & AI Magician based in Toronto.',
+  title: 'Erik Lachapelle | Product Designer & UX Writer',
+  description: 'Portfolio of Erik Lachapelle, Product Designer & UX Writer based in Toronto.',
   icons: {
     icon: '/images/coffee-mug.png',
     apple: '/images/coffee-mug.png',

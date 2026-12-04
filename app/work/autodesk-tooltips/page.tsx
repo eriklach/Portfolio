@@ -30,7 +30,7 @@ export default function AutodeskTooltips() {
         <div className="cs-section-heading rev">
           <div className="cs-section-num">01 —</div>
           <h2 className="cs-section-title">The<br />Problem</h2>
-          <p className="cs-section-sub">The complexity gap.</p>
+          <p className="cs-section-sub">Bridging the complexity gap.</p>
         </div>
         <div className="cs-col rev d1">
           <div>
@@ -39,7 +39,7 @@ export default function AutodeskTooltips() {
           </div>
           <div>
             <div className="cs-col-label">The Friction</div>
-            <div className="cs-col-body"><p>While powerful, LookdevX introduced new workflows and terms that alienated users familiar with the previous workflow.</p></div>
+            <div className="cs-col-body"><p>While powerful, LookdevX introduced new workflows and terminology that made things harder for existing users.</p></div>
           </div>
         </div>
         <div className="cs-col rev d2">
@@ -62,12 +62,12 @@ export default function AutodeskTooltips() {
         <div className="cs-section-heading rev">
           <div className="cs-section-num">02 —</div>
           <h2 className="cs-section-title">Research</h2>
-          <p className="cs-section-sub">Tooltips aren&rsquo;t going to save a new user — but they can give a regular Maya user the right context at the right time.</p>
+          <p className="cs-section-sub">Tooltips alone won&rsquo;t replace onboarding, but they can help people understand unfamiliar features as they use them.</p>
         </div>
         <div className="cs-col rev d1">
           <div>
             <div className="cs-col-label">User Analysis</div>
-            <div className="cs-col-body"><p>I bypassed my assumptions and went directly to our internal beta forum and Reddit. I needed to understand:</p></div>
+            <div className="cs-col-body"><p>Rather than relying on assumptions, I went directly to our internal beta forum and Reddit. I needed to understand:</p></div>
             <ul className="cs-list">
               <li>How senior artists talk about materials</li>
               <li>How junior artists are using terminology</li>
@@ -139,8 +139,7 @@ export default function AutodeskTooltips() {
           <div>
             <div className="cs-col-label">The Outcome</div>
             <div className="cs-col-body">
-              <p>Since its release, the overall reception of LookdevX has been overwhelmingly positive. I am proud of the small part I had to play in bringing this feature to market.</p>
-              <p>By embedding the education directly into the interface, we reduced the need for users to leave Maya to search for answers.</p>
+              <p>I contributed to bringing LookdevX to market by adding helpful information directly into the interface, giving users more context around unfamiliar tools and workflows without having to leave the product to find answers.</p>
             </div>
           </div>
         </div>
@@ -148,7 +147,7 @@ export default function AutodeskTooltips() {
           <div>
             <div className="cs-col-label">Reflection</div>
             <div className="cs-col-body">
-              <p>This project highlighted the importance of <strong>Content-First Design</strong>. Even though my role has since shifted into product design, I still use a content-first approach.</p>
+              <p>This project highlighted the importance of <strong>content-first design</strong>. It still shapes how I approach product design today.</p>
               <p>In complex software, the text isn&rsquo;t an accessory — it is usually the primary interface.</p>
               <p>A button is useless if the user is afraid to click it.</p>
             </div>

@@ -94,14 +94,14 @@ export default function QuizFunnel() {
         <div className="cs-section-heading rev">
           <div className="cs-section-num">02 —</div>
           <h2 className="cs-section-title">Research<br />&amp; Design</h2>
-          <p className="cs-section-sub">Why A Quiz?</p>
+          <p className="cs-section-sub">Why a quiz?</p>
         </div>
         <div className="cs-col rev d1">
           <div>
-            <div className="cs-col-label">Why A Quiz?</div>
+            <div className="cs-col-label">Why a Quiz?</div>
             <div className="cs-col-body">
               <p>Quizzes turn passive followers into active participants. They create a quick, personalized experience that builds investment, while helping users self-identify their needs.</p>
-              <p>It makes the final offer feel relevant and easier to buy into.</p>
+              <p>It makes the final offer feel more relevant and easier to understand.</p>
             </div>
           </div>
         </div>
@@ -109,9 +109,9 @@ export default function QuizFunnel() {
           <div>
             <div className="cs-col-label">Building The Quiz</div>
             <div className="cs-col-body">
-              <p>Between the client and myself, we brought over a decade of CrossFit coaching experience. We used that to define what different levels of athletes actually look like in practice.</p>
+              <p>Together, the client and I brought over a decade of CrossFit coaching experience. We used that to define what different levels of athletes actually look like in practice.</p>
               <p>We translated those mental models into measurable benchmarks and scoring logic.</p>
-              <p>As the quiz evolved, the scoring system became more complex. Getting this right required understanding how the logic should work and shaping the system accordingly.</p>
+              <p>As the quiz evolved, the scoring system became more complex. This meant figuring out how the different answers should work together to produce consistent results.</p>
             </div>
           </div>
         </div>
@@ -159,7 +159,7 @@ export default function QuizFunnel() {
         </div>
         <div className="cs-span-2 rev d3">
           <div className="cs-card">
-            <div className="cs-card-label">Test &amp; Repeat</div>
+            <div className="cs-card-label">Testing &amp; Improvements</div>
             <div className="cs-card-body"><p>The quiz went through multiple versions as the client&rsquo;s offering evolved. We tested the flow dozens of times, refining question clarity, scoring accuracy, and overall usability. Each pass brought the quiz closer to how athletes actually think about their performance.</p></div>
           </div>
         </div>
@@ -192,13 +192,10 @@ export default function QuizFunnel() {
         <div className="cs-col rev d2">
           <div>
             <div className="cs-col-label">Why?</div>
-            <div className="cs-col-body"><p>The goal isn&rsquo;t just to get users through the quiz — it&rsquo;s to understand:</p></div>
-            <ul className="cs-list">
-              <li>Where friction exists</li>
-              <li>Whether the scoring feels credible and accurate</li>
-              <li>Where users hesitate before converting</li>
-            </ul>
-            <div className="cs-col-body" style={{ marginTop: 14 }}><p>The more analytics I can gather over time, the more I can optimize the funnel.</p></div>
+            <div className="cs-col-body">
+              <p>The goal wasn&rsquo;t just to get people through the quiz. I wanted to understand where people were getting stuck, how confident they felt in their results and what would make them more likely to move forward.</p>
+              <p>The more data I gather over time, the more I can improve the funnel.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -217,9 +214,8 @@ export default function QuizFunnel() {
             <div className="cs-col-label">The Launch</div>
             <div className="cs-col-body"><p>The quiz launched on April 12, 2026.</p></div>
             <ul className="cs-list">
-              <li>~100 quiz completions in the first few days</li>
-              <li>Immediate lead capture through submissions</li>
-              <li>5 confirmed conversions</li>
+              <li>200+ leads in the first month</li>
+              <li>15 conversions in the first month</li>
             </ul>
           </div>
         </div>
