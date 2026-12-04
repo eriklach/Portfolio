@@ -31,7 +31,7 @@ export default function Nav() {
       </Link>
       <div className="nav-status">
         <div className="pulse" />
-        Toronto, CA &nbsp;·&nbsp; Available
+        Toronto, Canada &nbsp;·&nbsp; Available
       </div>
     </nav>
   );

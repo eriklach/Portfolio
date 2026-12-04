@@ -20,7 +20,7 @@ export default function LeaderboardApp() {
         <div className="rev">
           <h1 className="cs-title">Comp<br />Leader<br />board</h1>
           <p className="cs-subtitle">A leaderboard for fitness competitions.</p>
-          <p className="cs-description">Using an AI-first workflow to ship a real-time competition leaderboard for a gym community — from brief to live in one month.</p>
+          <p className="cs-description">A live competition leaderboard for my gym community. Members create an account, submit their scores and watch the rankings update in real time. From idea to launch in one month.</p>
         </div>
         <div className="cs-meta-grid rev d2">
           <div className="cs-meta-card"><div className="cs-meta-label">Role</div><div className="cs-meta-value">Product designer &amp; developer</div></div>
@@ -72,21 +72,22 @@ export default function LeaderboardApp() {
         <div className="cs-section-heading rev">
           <div className="cs-section-num">02 —</div>
           <h2 className="cs-section-title">The<br />Approach</h2>
-          <p className="cs-section-sub">I used an AI-first workflow to meet a tight timeline.</p>
+          <p className="cs-section-sub">Get a first version live quickly, then improve it based on how people use it.</p>
         </div>
         <div className="cs-col rev d1">
           <div>
-            <div className="cs-col-label">The &ldquo;AI-First&rdquo; Workflow</div>
+            <div className="cs-col-label">Building the First Version</div>
             <div className="cs-col-body">
-              <p>I skipped the research, discovery, and initial design phases entirely and moved straight to code using <strong>Bolt.new</strong>.</p>
-              <p>The bulk of the design work was done through iterations. AI-designed work only looks good if you don&rsquo;t look too closely — I acted as the Product Director, guiding the AI to handle most of the UI while I focused on the logic and the database structure.</p>
+              <p>I already knew the people who would be using the leaderboard and had a good understanding of what they needed. With a tight timeline, I decided to get a first version up and running using <strong>Bolt.new</strong>, then make improvements based on how people actually used it.</p>
+              <p>I took the lead on figuring out what the leaderboard needed to do, how it should look and how people would interact with it.</p>
+              <p>Using AI tools helped me get the first version up and running quickly, but there was still plenty of work to do. I tested the leaderboard with gym members, made changes based on their feedback and worked through issues with how scores were submitted and displayed.</p>
             </div>
           </div>
         </div>
         <div className="cs-col rev d2">
           <div>
             <div className="cs-col-label">Going Full Stack With Supabase</div>
-            <div className="cs-col-body"><p>A leaderboard is useless without data. I integrated <strong>Supabase</strong> to manage the backend. Despite having no prior SQL experience, I used LLMs to help me architect the schema:</p></div>
+            <div className="cs-col-body"><p>A leaderboard is useless without data. I used <strong>Supabase</strong> to store athletes, workouts and scores. I hadn&rsquo;t worked with SQL before, so I used ChatGPT to help me plan the database structure:</p></div>
             <ul className="cs-list">
               <li>Users (Athletes) linked to Workouts</li>
               <li>Row-Level Security — ensuring users can only edit their own scores</li>
@@ -134,8 +135,8 @@ export default function LeaderboardApp() {
             </div>
             <div className="cs-gap-item">
               <div className="cs-gap-tag">The Builder Privilege Fail</div>
-              <div className="cs-gap-problem">I had built the scoring system to automatically place me in first place no matter what I scored. My ungrateful users did not like this.</div>
-              <div className="cs-gap-fix"><strong>The Fix:</strong> I corrected the scoring logic to be fair to everyone. It was up to me to beat them the old-fashioned way.</div>
+              <div className="cs-gap-problem">During testing, I found an issue that was giving my own scores an unfair advantage.</div>
+              <div className="cs-gap-fix"><strong>The Fix:</strong> I fixed the calculations to make sure everyone&rsquo;s scores were being treated equally. Turns out people care quite a bit about a fair leaderboard.</div>
             </div>
           </div>
         </div>

@@ -21,14 +21,14 @@ export default function WodTimer() {
         <div className="rev">
           <h1 className="cs-title">The<br />WOD<br />Timer</h1>
           <p className="cs-subtitle">A timer for working out.</p>
-          <p className="cs-description">Going from zero-to-shipped on the App Store using SwiftUI &amp; AI-acceleration.</p>
+          <p className="cs-description">From idea to App Store launch. I designed and built it myself in SwiftUI, using AI tools to help me learn along the way.</p>
           <a href="https://apps.apple.com/us/app/the-wod-timer/id6752862559" className="cs-cta" target="_blank" rel="noopener noreferrer">See it on the App Store →</a>
         </div>
         <div className="cs-meta-grid rev d2">
           <div className="cs-meta-card"><div className="cs-meta-label">Role</div><div className="cs-meta-value">Product designer &amp; developer</div></div>
           <div className="cs-meta-card"><div className="cs-meta-label">Tools</div><div className="cs-meta-value">Figma, SwiftUI, Xcode, Github, ChatGPT</div></div>
           <div className="cs-meta-card"><div className="cs-meta-label">Timeline</div><div className="cs-meta-value">6 months (design to App Store approval)</div></div>
-          <div className="cs-meta-card"><div className="cs-meta-label">Outcome</div><div className="cs-meta-value">Live on the App Store with over 100 active users and 5 star reviews.</div></div>
+          <div className="cs-meta-card"><div className="cs-meta-label">Outcome</div><div className="cs-meta-value">Live on the App Store with over 100 active users and five-star reviews.</div></div>
         </div>
       </section>
 
@@ -42,7 +42,7 @@ export default function WodTimer() {
         <div className="cs-section-heading rev">
           <div className="cs-section-num">01 —</div>
           <h2 className="cs-section-title">The<br />Problem</h2>
-          <p className="cs-section-sub">Current workout timers are poorly designed or are riddled with ads.</p>
+          <p className="cs-section-sub">Most workout timer apps are either poorly designed or cluttered with ads. I wanted to create something that was simple, reliable and easy to use during a workout.</p>
           <div className="cs-pullquote"><p>&ldquo;Ads don&rsquo;t belong in a heavy squat session.&rdquo;</p></div>
         </div>
         <div className="cs-col rev d1">
@@ -123,7 +123,7 @@ export default function WodTimer() {
         <div className="cs-section-heading rev">
           <div className="cs-section-num">03 —</div>
           <h2 className="cs-section-title">Development</h2>
-          <p className="cs-section-sub">The &ldquo;WOD&rdquo; ready of AI in Engineering.</p>
+          <p className="cs-section-sub">How I used AI to learn Swift and build the app.</p>
         </div>
         <div className="cs-col rev d1">
           <div>
@@ -133,8 +133,8 @@ export default function WodTimer() {
         </div>
         <div className="cs-col rev d2">
           <div>
-            <div className="cs-col-label">AI-Accelerated Workflow</div>
-            <div className="cs-col-body"><p>I used <strong>ChatGPT</strong> as a pairing partner for Swift logic I hadn&rsquo;t encountered before. Rather than replacing the engineering, it accelerated the learning loop — I understood every line before it shipped.</p></div>
+            <div className="cs-col-label">Learning With AI</div>
+            <div className="cs-col-body"><p>I designed the app in Figma and wrote it myself in Xcode. When I hit Swift logic I hadn&rsquo;t worked with before, I used <strong>ChatGPT</strong> to explain it and help me work through problems. It helped me learn faster, but I made sure I understood every line before it shipped.</p></div>
           </div>
         </div>
       </section>
@@ -153,9 +153,9 @@ export default function WodTimer() {
         <div className="cs-span-2 rev d2">
           <div className="cs-card">
             <div className="cs-card-body">
-              <p>As a coach at a gym I was lucky to have plenty of eager testers readily available. I sent them links to the beta using Test Flight and collected their feedback.</p>
-              <p>The WOD Timer went through <strong>6 iterations</strong> through testing.</p>
-              <p>Testers found bugs, and other required features that I had missed (like having the timer play when the screen is locked, or having music audio play at the same time as the timer audio.)</p>
+              <p>As a coach at a gym I was lucky to have plenty of eager testers readily available. I sent them links to the beta using TestFlight and collected their feedback.</p>
+              <p>The WOD Timer went through <strong>six rounds of testing and improvements</strong>.</p>
+              <p>Testers found bugs and other features I hadn&rsquo;t initially considered (like having the timer play when the screen is locked, or having music audio play at the same time as the timer audio.)</p>
             </div>
           </div>
         </div>
