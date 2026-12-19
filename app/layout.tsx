@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
-import './globals.css';
-import Grain from '@/components/Grain';
-import Nav from '@/components/Nav';
-import Footer from '@/components/Footer';
 
+// Bare root layout. The portfolio's styles and chrome live in app/(site)/layout.tsx,
+// so pages outside that group (the Tailscale prototype) start from a clean slate.
 export const metadata: Metadata = {
   title: 'Erik Lachapelle | Product Designer & UX Writer',
   description: 'Portfolio of Erik Lachapelle, Product Designer & UX Writer based in Toronto.',
@@ -16,15 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
-        <canvas id="grain" />
-        <div id="vignette" />
-        <div id="scanline" />
-        <Grain />
-        <Nav />
-        {children}
-        <Footer />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

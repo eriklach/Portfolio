@@ -1,0 +1,191 @@
+/* "What is Tailscale?" concept redesign — values from the design canvas mockup.
+   Everything is scoped to .tsp; it also undoes the portfolio's global element styles
+   (nav, footer, the * reset) in case they're loaded by a client-side navigation. */
+
+html{scroll-behavior:smooth;}
+body{margin:0;background:#fff;}
+
+.tsp{
+  --ink:#18181b; --ink-2:#3f3f46; --muted:#5b5b66; --line:#e4e4e7; --line-2:#d4d4d8;
+  --blue:#2e5bd8; --blue-dark:#1d3f9e; --blue-wash:#dbe4fb; --amber:#b45309; --hl:#fde68a;
+  position:relative;
+  font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--ink);background:#fff;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+.tsp *,.tsp *::before,.tsp *::after{box-sizing:border-box;}
+.tsp a{color:var(--blue);}
+.tsp a:hover{color:var(--blue-dark);}
+.tsp ::selection{background:#c7d5fb;}
+.tsp-mono{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;}
+.tsp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.tsp button{font-family:inherit;}
+.tsp :focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+
+/* ── Concept strip ── */
+.tsp-strip{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 24px;
+  background:var(--ink);color:#f4f4f5;font-size:11px;line-height:1.5;padding:10px 32px;margin:0;text-align:center;
+}
+.tsp .tsp-strip a,.tsp .tsp-strip-try{color:#f4f4f5;}
+.tsp-strip-back{text-decoration:none;margin-right:auto;}
+.tsp-strip-back:hover{text-decoration:underline;}
+.tsp-strip-try{
+  margin-left:auto;background:transparent;border:1px solid #52525b;border-radius:999px;
+  padding:4px 10px;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;
+}
+.tsp-strip-try:hover{border-color:#f4f4f5;}
+
+/* ── Header ── */
+.tsp-header{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding:16px 32px;border-bottom:1px solid var(--line);margin:0;}
+.tsp .tsp-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);}
+.tsp-wordmark{font-weight:700;font-size:20px;letter-spacing:-.02em;}
+.tsp-docs-label{font-size:12px;color:var(--muted);}
+.tsp-search{flex:1 1 320px;max-width:520px;display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:10px;padding:0 12px;height:44px;}
+.tsp-search input{border:0;outline:none;flex:1;font:inherit;font-size:15px;background:transparent;min-width:0;padding:0;margin:0;}
+.tsp-kbd{font-size:11px;color:var(--muted);border:1px solid var(--line-2);border-radius:6px;padding:2px 6px;}
+.tsp-header-actions{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.tsp .tsp-login{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 6px;}
+.tsp .tsp-cta{background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:500;padding:11px 16px;border-radius:10px;}
+
+/* ── Layout ── */
+.tsp-body{max-width:1440px;margin:0 auto;display:flex;gap:48px;padding:40px 32px 80px;}
+
+/* Sidebar (also resets the portfolio's global `nav` rule) */
+.tsp nav.tsp-nav{
+  position:static;inset:auto;z-index:auto;padding:0;display:block;background:none;
+  flex:0 0 220px;font-size:14px;line-height:1.5;
+}
+.tsp-nav ul{list-style:none;margin:0;}
+.tsp-nav-current{font-size:11px;color:var(--ink);margin:0 0 12px;}
+.tsp-nav-start{padding:0 0 0 14px;margin:0 0 20px !important;display:flex;flex-direction:column;gap:8px;}
+.tsp .tsp-nav-start a{color:var(--ink-2);text-decoration:none;}
+.tsp .tsp-nav-start a[aria-current="page"]{color:var(--blue);font-weight:600;}
+.tsp-nav-sections{padding:0;display:flex;flex-direction:column;gap:12px;font-size:11px;line-height:1.45;}
+.tsp .tsp-nav-sections a{color:var(--muted);text-decoration:none;}
+.tsp .tsp-nav a:hover{color:var(--blue);}
+
+.tsp-main{flex:1 1 auto;min-width:0;}
+.tsp-crumb{font-size:11px;color:var(--muted);margin:0 0 16px;}
+.tsp-crumb span{color:var(--ink);}
+.tsp-h1{font-size:52px;line-height:1.1;font-weight:600;letter-spacing:-.025em;margin:0 0 14px;}
+.tsp-validated{font-size:11px;color:var(--muted);margin:0 0 40px;}
+
+.tsp-row{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-start;}
+.tsp-txt{flex:999 1 480px;max-width:660px;min-width:0;}
+.tsp-side{flex:1 1 240px;max-width:300px;display:flex;flex-direction:column;gap:18px;}
+.tsp-side:empty{display:none;}
+
+.tsp-p{font-size:18px;line-height:1.7;margin:0 0 20px;}
+.tsp-lede{font-size:21px;line-height:1.6;}
+.tsp-p-sm{font-size:17px;}
+.tsp-h2{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:56px 0 18px;}
+.tsp-h3{font-size:19px;font-weight:600;margin:0 0 6px;}
+.tsp-num{font-size:11px;color:var(--muted);margin:12px 0 6px;}
+.tsp-benefit + .tsp-benefit{margin-top:8px;}
+.tsp-readmore{font-size:11px;margin:0;}
+
+/* Highlighted example phrase (while its answer is open) */
+.tsp-lit{background:var(--hl);border-radius:3px;padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+
+/* ── Terms + margin notes ── */
+.tsp-term{
+  font:inherit;color:inherit;border:0;padding:0 2px;margin:0;cursor:pointer;background:transparent;
+  text-decoration:underline dotted #8a8a96;text-decoration-thickness:1px;text-underline-offset:4px;border-radius:3px;
+}
+.tsp-term:hover{background:#eef2fd;}
+.tsp-term.is-open{background:var(--blue-wash);}
+.tsp-term sup{font-size:11px;color:var(--blue);margin-left:1px;}
+.tsp-note{font-size:14px;line-height:1.6;color:var(--ink-2);margin:0;}
+.tsp-note b{color:var(--ink);}
+.tsp-note sup,.tsp-gloss-grid sup{color:var(--blue);}
+.tsp .tsp-gloss-link{font-size:10px;white-space:nowrap;}
+.tsp-tag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--amber);white-space:nowrap;}
+.tsp-status{font-size:12px;color:var(--muted);}
+
+/* ── AI answer card ── */
+.tsp-ask{border:1px solid var(--line-2);border-radius:14px;background:#fafafa;padding:16px;outline:none;}
+.tsp-ask:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+.tsp-ask-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.tsp-ask-head .tsp-mono{font-size:11px;color:var(--blue);}
+.tsp-ask-close{border:0;background:transparent;cursor:pointer;padding:6px;color:var(--muted);font-size:16px;line-height:1;}
+.tsp-ask-quote{font-size:13px;color:var(--muted);margin:0 0 10px;font-style:italic;}
+.tsp-ask-body{color:var(--ink);}
+.tsp-ask-stale{font-size:12px;color:var(--amber);margin:0 0 10px;}
+.tsp-ask-label{font-size:10px;color:var(--muted);margin:14px 0 6px;}
+.tsp-ask-sources{display:flex;flex-direction:column;gap:4px;margin-bottom:14px;}
+.tsp .tsp-ask-sources a{font-size:13px;text-decoration:none;}
+.tsp-ask-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.tsp-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line-2);border-radius:999px;padding:6px 10px;background:#fff;color:var(--ink);cursor:pointer;}
+.tsp-chip:hover{border-color:var(--ink);}
+.tsp-chip.is-on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.tsp-ask-pinned{font-size:12px;color:var(--muted);margin:10px 0 0;}
+.tsp-follow{margin-top:12px;}
+.tsp-follow input{width:100%;font:inherit;font-size:13px;border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;background:#fff;margin:0;}
+.tsp-follow p{font-size:12px;color:var(--muted);margin:6px 0 0;}
+
+/* ── Selection toolbar ── */
+.tsp-toolbar{
+  position:absolute;z-index:20;transform:translateX(-50%);
+  display:inline-flex;background:var(--ink);border-radius:10px;padding:3px;gap:2px;
+  box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:nowrap;
+}
+.tsp-toolbar button{font-size:13px;color:#fff;background:transparent;border:0;padding:8px 12px;border-radius:7px;cursor:pointer;}
+.tsp-toolbar button:hover{background:#27272a;}
+.tsp-toolbar button.is-primary{background:var(--blue);}
+.tsp-toolbar button.is-primary:hover{background:var(--blue-dark);}
+
+/* ── Figure ── */
+.tsp-figure{margin:12px 0 28px;max-width:1008px;}
+.tsp-fig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.tsp-fig-grid img{display:block;width:100%;height:auto;border-radius:12px;background:#f4f4f5;}
+.tsp-figcap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px;font-size:14px;line-height:1.55;color:var(--ink-2);}
+.tsp-fignum{font-size:10px;color:var(--muted);}
+.tsp-fig-side{max-width:480px;margin-top:14px;display:flex;flex-direction:column;gap:18px;}
+.tsp-fig-side:empty{display:none;}
+
+/* ── Use cases + next steps ── */
+.tsp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1008px;}
+.tsp .tsp-card{display:block;border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink);}
+.tsp .tsp-card:hover{border-color:var(--ink);color:var(--ink);}
+.tsp-card-title{display:block;font-weight:600;font-size:16px;margin-bottom:6px;}
+.tsp-card-body{font-size:14px;color:var(--ink-2);line-height:1.5;}
+.tsp-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1008px;}
+.tsp .tsp-next-card{display:block;border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);}
+.tsp .tsp-next-card.is-dark{background:var(--ink);border-color:var(--ink);color:#fff;}
+.tsp-next-card .tsp-mono{font-size:10px;color:var(--muted);}
+.tsp-next-card.is-dark .tsp-mono{color:#a1a1aa;}
+.tsp-next-title{display:block;font-size:19px;font-weight:600;margin:6px 0 4px;}
+.tsp-next-body{font-size:14px;color:var(--ink-2);}
+.tsp-next-card.is-dark .tsp-next-body{color:#d4d4d8;}
+
+/* ── Glossary ── */
+.tsp-glossary{max-width:1008px;margin-top:64px;scroll-margin-top:24px;}
+.tsp-glossary h2{font-size:20px;font-weight:600;margin:0;padding-bottom:12px;border-bottom:2px solid var(--ink);}
+.tsp-gloss-sub{font-size:10px;color:var(--muted);margin:12px 0 24px;}
+.tsp-gloss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin:0;}
+.tsp-gloss-grid dt{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 2px;}
+.tsp-gloss-grid dd{font-size:14px;line-height:1.6;color:var(--ink-2);margin:0;}
+
+/* Footer (also resets the portfolio's global `footer` rule) */
+.tsp footer.tsp-footer{
+  display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:flex-start;align-items:center;
+  font-size:10px;color:var(--muted);background:none;
+  margin-top:56px;padding:16px 0 0;border-top:1px solid var(--line);
+}
+
+/* ── Narrower screens (desktop-first; mobile is out of scope) ── */
+@media (max-width:1100px){
+  .tsp nav.tsp-nav{display:none;}
+}
+@media (max-width:760px){
+  .tsp-strip,.tsp-header{padding-left:16px;padding-right:16px;}
+  .tsp-strip-back,.tsp-strip-try{margin:0;}
+  .tsp-body{padding:28px 16px 64px;}
+  .tsp-h1{font-size:38px;}
+  .tsp-txt{flex-basis:100%;}
+  .tsp-side{max-width:none;}
+  .tsp-fig-grid,.tsp-figcap,.tsp-cards,.tsp-next,.tsp-gloss-grid{grid-template-columns:1fr;}
+  .tsp-header-actions{margin-left:0;}
+}
