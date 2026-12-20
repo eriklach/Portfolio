@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GlossaryEntry } from '@/lib/tailscaleGlossary';
+import AskAIChat from './AskAIChat';
+import PageRail from './PageRail';
 
 /* ─────────────────────────────────────────────────────────────
    "What is Tailscale?" concept redesign.
@@ -20,6 +22,28 @@ type Ask = { quote: string; row: string; example: boolean; mode: 'Explain' | 'As
 type Toolbar = { top: number; left: number; quote: string; row: string; example: boolean };
 
 const stop = (e: React.MouseEvent) => e.preventDefault(); // placeholder links in the prototype
+
+// Sections shown in the page rail, in page order.
+const SECTIONS = [
+  { id: 'technical-details', label: 'Technical details' },
+  { id: 'benefits', label: 'Benefits' },
+  { id: 'streamlined-setup', label: 'Streamlined setup' },
+  { id: 'security-and-privacy', label: 'Security and privacy' },
+  { id: 'scalability-and-adaptability', label: 'Scalability and adaptability' },
+  { id: 'use-cases', label: 'Use cases' },
+  { id: 'get-started', label: 'Get started' },
+  { id: 'glossary', label: 'Glossary' },
+];
+
+// Tailscale's green "for more information" callout, kept from the current page.
+function Callout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="tsp-callout">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21.8 10A10 10 0 1 1 17 3.3" /><path d="m9 11 3 3L22 4" /></svg>
+      <div>{children}</div>
+    </div>
+  );
+}
 
 export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
   const byNum = Object.fromEntries(glossary.map((g) => [g.num, g])) as Record<number, GlossaryEntry>;
@@ -287,7 +311,7 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
             {side('intro')}
           </div>
 
-          <h2 className="tsp-h2">Technical details</h2>
+          <h2 className="tsp-h2" id="technical-details">Technical details</h2>
           <div className="tsp-row" data-row="tech">
             <div className="tsp-txt">
             <p className="tsp-p">Tailscale is a secure networking solution that streamlines connecting devices and services securely across different networks. It enables encrypted point-to-point connections using the open source {term(4, 'WireGuard')} protocol, which means only devices on your private network can communicate with each other.</p>
@@ -316,15 +340,16 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
           <div className="tsp-row" data-row="approach">
             <div className="tsp-txt">
             <p className="tsp-p">The Tailscale approach avoids centralization where possible, resulting in both <a href="#" onClick={stop}>higher throughput</a> and lower latency as network traffic can flow directly between devices. Additionally, decentralization improves stability and reliability by reducing single points of failure.</p>
-            <p className="tsp-mono tsp-readmore"><a href="#" onClick={stop}>Read more: How Tailscale works →</a></p>
+            <Callout><p>For more information, refer to <a href="#" onClick={stop}>how Tailscale works</a>.</p></Callout>
           </div>
             {side('approach')}
           </div>
 
-          <h2 className="tsp-h2">Benefits</h2>
+          <h2 className="tsp-h2" id="benefits">Benefits</h2>
           <div className="tsp-row" data-row="benefits">
             <div className="tsp-txt">
             <p className="tsp-p">Some key advantages of Tailscale include secure and private connections between devices, a flexible network topology, and a streamlined setup. Tailscale is also cross-platform, infrastructure agnostic, and highly configurable. It supports the <a href="#" onClick={stop}>features</a> you need and the <a href="#" onClick={stop}>integrations</a> that you currently use.</p>
+            <Callout><p>For more information, refer to <a href="#" onClick={stop}>why Tailscale is right for you</a>.</p></Callout>
           </div>
             {side('benefits')}
           </div>
@@ -332,7 +357,7 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
           <div className="tsp-row tsp-benefit" data-row="benefit-1">
             <div className="tsp-txt">
             <p className="tsp-mono tsp-num">01</p>
-            <h3 className="tsp-h3">Streamlined setup</h3>
+            <h3 className="tsp-h3" id="streamlined-setup">Streamlined setup</h3>
             <p className="tsp-p tsp-p-sm">You can deploy a tailnet in minutes without requiring extensive configuration, server setup, and networking expertise. After you create an account, authenticating two or more devices automatically creates a tailnet with a sensible set of <a href="#" onClick={stop}>default access policies</a>. Connections between tailnet devices work seamlessly across firewalls and {term(8, 'Network Address Translation (NAT)')} without requiring port forwarding or complex firewall rules. This &quot;zero-config&quot; approach dramatically reduces the technical barriers to implementing secure networking, making it accessible to technical and non-technical users.</p>
           </div>
             {side('benefit-1')}
@@ -340,7 +365,7 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
           <div className="tsp-row tsp-benefit" data-row="benefit-2">
             <div className="tsp-txt">
             <p className="tsp-mono tsp-num">02</p>
-            <h3 className="tsp-h3">Security and privacy</h3>
+            <h3 className="tsp-h3" id="security-and-privacy">Security and privacy</h3>
             <p className="tsp-p tsp-p-sm">The <a href="#" onClick={stop}>Tailscale security model</a> is built on modern, proven technologies and best practices such as end-to-end <a href="#" onClick={stop}>encryption</a> and a <a href="#" onClick={stop}>zero-trust architecture</a>. At its core, Tailscale uses WireGuard, a state-of-the-art VPN protocol known for its security and performance. This foundation is enhanced by Tailscale&rsquo;s commitment to compliance, <a href="#" onClick={stop}>security policies</a>, and security features such as <a href="#" onClick={stop}>access control policies</a> and <a href="#" onClick={stop}>Tailnet Lock</a>.</p>
           </div>
             {side('benefit-2')}
@@ -348,13 +373,13 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
           <div className="tsp-row tsp-benefit" data-row="benefit-3">
             <div className="tsp-txt">
             <p className="tsp-mono tsp-num">03</p>
-            <h3 className="tsp-h3">Scalability and adaptability</h3>
+            <h3 className="tsp-h3" id="scalability-and-adaptability">Scalability and adaptability</h3>
             <p className="tsp-p tsp-p-sm">Tailscale&rsquo;s flexible architecture is designed to grow seamlessly with your organization&rsquo;s needs. Whether you&rsquo;re scaling from a small team to a large enterprise or expanding across multiple geographic locations, Tailscale maintains its performance and security characteristics at scale. The distributed nature of its architecture means that adding new devices or users doesn&rsquo;t create bottlenecks that typically plague traditional VPN solutions.</p>
           </div>
             {side('benefit-3')}
           </div>
 
-          <h2 className="tsp-h2">Use cases</h2>
+          <h2 className="tsp-h2" id="use-cases">Use cases</h2>
           <div className="tsp-row" data-row="usecases">
             <div className="tsp-txt">
             <p className="tsp-p">With its low barrier to getting started, versatility, and powerful capabilities, Tailscale seamlessly scales from personal use to enterprise deployments. Developers can use it to share work-in-progress features with their team, homelab enthusiasts can use it to <a href="#" onClick={stop}>access their media servers remotely</a>, and businesses can use it to <a href="#" onClick={stop}>secure their distributed workforce</a>, all without the hassle and overhead of traditional infrastructure setup and maintenance.</p>
@@ -373,11 +398,26 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
               <a key={title} href="#" onClick={stop} className="tsp-card"><span className="tsp-card-title">{title}</span><span className="tsp-card-body">{body}</span></a>
             ))}
           </div>
+          <div className="tsp-wide">
+            <Callout><p>For more information, refer to <a href="#" onClick={stop}>Tailscale Testimonials</a> and <a href="#" onClick={stop}>Tailscale Use Cases</a>!</p></Callout>
+          </div>
 
-          <h2 className="tsp-h2">Get started</h2>
+          <h2 className="tsp-h2" id="get-started">Get started</h2>
+          <div className="tsp-row" data-row="getstarted">
+            <div className="tsp-txt">
+            <p className="tsp-p">Getting started is as simple as creating an account, installing the Tailscale client, and logging into two or more devices. Visit the <a href="#" onClick={stop}>quickstart guide</a> to learn more.</p>
+          </div>
+            {side('getstarted')}
+          </div>
           <div className="tsp-next">
             <a href="#" onClick={stop} className="tsp-next-card is-dark"><span className="tsp-mono">Next step</span><span className="tsp-next-title">Quickstart →</span><span className="tsp-next-body">Create an account, install the client and log in on two or more devices.</span></a>
             <a href="#" onClick={stop} className="tsp-next-card"><span className="tsp-mono">Coming from a VPN?</span><span className="tsp-next-title">Legacy VPN migration guide →</span><span className="tsp-next-body">Move your team from a traditional VPN to Tailscale.</span></a>
+          </div>
+          <div className="tsp-wide">
+            <Callout>
+              <p>To stay in touch, <a href="#" onClick={stop}>sign up for our newsletter</a>.</p>
+              <p>You can also follow us on <a href="#" onClick={stop}>Twitter</a>, <a href="#" onClick={stop}>Hachyderm</a>, and <a href="#" onClick={stop}>YouTube</a>.</p>
+            </Callout>
           </div>
 
           <section id="glossary" className="tsp-glossary">
@@ -398,9 +438,6 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
             </dl>
           </section>
 
-          <footer className="tsp-mono tsp-footer">
-            <a href="#" onClick={stop}>Newsletter</a><a href="#" onClick={stop}>Twitter</a><a href="#" onClick={stop}>Hachyderm</a><a href="#" onClick={stop}>YouTube</a><a href="#" onClick={stop}>Testimonials</a>
-          </footer>
         </main>
       </div>
 
@@ -410,6 +447,9 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
           <button type="button" onMouseDown={stop} onClick={() => openAsk('Ask AI')} className="is-primary">Ask about this</button>
         </div>
       )}
+
+      <PageRail sections={SECTIONS} />
+      <AskAIChat glossary={glossary} />
     </div>
   );
 }
