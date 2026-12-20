@@ -146,9 +146,19 @@ export default function TailscaleCaseStudy() {
               <div className="cs-gap-fix">The answer opens in the margin next to what you selected, not in a chatbot modal. Answers mark their own jargon with the same numbered terms, so a definition is one click away instead of another question. Each answer lists its sources.</div>
             </div>
             <div className="cs-gap-item">
+              <div className="cs-gap-tag">Ask AI, docked</div>
+              <div className="cs-gap-problem">The chatbot stays, but it no longer covers the page.</div>
+              <div className="cs-gap-fix">The Ask AI button keeps its place in the bottom-right corner. It now opens as a panel in the right margin, so you can read and ask at the same time. For longer conversations, you can expand it into the large modal the current docs use. Its answers use the same numbered terms as the page.</div>
+            </div>
+            <div className="cs-gap-item">
               <div className="cs-gap-tag">Pinned answers</div>
               <div className="cs-gap-problem">Useful answers can stay on the page.</div>
               <div className="cs-gap-fix">Pin an answer and it&rsquo;s there next time you open the page. If the page changes after you pin it, the answer gets flagged so it doesn&rsquo;t quietly go out of date. The prototype saves pins in your browser.</div>
+            </div>
+            <div className="cs-gap-item">
+              <div className="cs-gap-tag">Page progress</div>
+              <div className="cs-gap-problem">&ldquo;On this page&rdquo; becomes a quiet progress rail.</div>
+              <div className="cs-gap-fix">A row of tick marks on the right edge shows how far through the page you are, with a longer tick for each section. Hover over it and the section names appear, so you can jump to one. It stays out of the way until you need it. Inspired by makingsoftware.com.</div>
             </div>
             <div className="cs-gap-item">
               <div className="cs-gap-tag">Sidebar</div>
@@ -169,14 +179,14 @@ export default function TailscaleCaseStudy() {
         <div className="cs-section-heading rev">
           <div className="cs-section-num">04 —</div>
           <h2 className="cs-section-title">What I<br />Left Alone</h2>
-          <p className="cs-section-sub">On purpose: their words and their diagrams.</p>
+          <p className="cs-section-sub">On purpose: their words, their callouts and their diagrams.</p>
         </div>
         <div className="cs-col rev d1">
           <div>
             <div className="cs-col-label">The copy</div>
             <div className="cs-col-body">
               <p>Technical writers own the words. Every sentence on the redesigned page is Tailscale&rsquo;s current copy, unchanged.</p>
-              <p>The only new words are UI labels, card titles and this case study.</p>
+              <p>That includes the green &ldquo;For more information&rdquo; callouts and the newsletter links, which stay where Tailscale put them. The only new words are UI labels, card titles and this case study.</p>
             </div>
           </div>
         </div>

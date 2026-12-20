@@ -50,7 +50,7 @@ body{margin:0;background:#fff;}
 .tsp .tsp-cta{background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:500;padding:11px 16px;border-radius:10px;}
 
 /* ── Layout ── */
-.tsp-body{max-width:1440px;margin:0 auto;display:flex;gap:48px;padding:40px 32px 80px;}
+.tsp-body{max-width:1440px;margin:0 auto;display:flex;gap:48px;padding:40px 88px 120px 32px;} /* right padding leaves room for the page rail */
 
 /* Sidebar (also resets the portfolio's global `nav` rule) */
 .tsp nav.tsp-nav{
@@ -84,7 +84,6 @@ body{margin:0;background:#fff;}
 .tsp-h3{font-size:19px;font-weight:600;margin:0 0 6px;}
 .tsp-num{font-size:11px;color:var(--muted);margin:12px 0 6px;}
 .tsp-benefit + .tsp-benefit{margin-top:8px;}
-.tsp-readmore{font-size:11px;margin:0;}
 
 /* Highlighted example phrase (while its answer is open) */
 .tsp-lit{background:var(--hl);border-radius:3px;padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
@@ -168,16 +167,93 @@ body{margin:0;background:#fff;}
 .tsp-gloss-grid dt{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 2px;}
 .tsp-gloss-grid dd{font-size:14px;line-height:1.6;color:var(--ink-2);margin:0;}
 
-/* Footer (also resets the portfolio's global `footer` rule) */
-.tsp footer.tsp-footer{
-  display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:flex-start;align-items:center;
-  font-size:10px;color:var(--muted);background:none;
-  margin-top:56px;padding:16px 0 0;border-top:1px solid var(--line);
+/* ── Callouts (kept from Tailscale's current page) ── */
+.tsp-callout{
+  display:flex;gap:14px;align-items:flex-start;margin:8px 0 28px;padding:18px 22px;
+  border:1.5px solid #9ee2b1;border-radius:8px;background:#f1fbf4;color:var(--ink);
 }
+.tsp-callout svg{flex:none;color:#2f8f4e;margin-top:1px;}
+.tsp-callout p{font-size:17px;line-height:1.6;margin:0;}
+.tsp-callout p + p{margin-top:14px;}
+.tsp-wide{max-width:1008px;margin-top:16px;}
+
+/* ── Page rail: progress by default, section names on hover/focus ── */
+.tsp-rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);height:min(62vh,560px);width:40px;z-index:35;}
+.tsp-rail::before{
+  content:'';position:absolute;top:-28px;bottom:-28px;right:-18px;width:320px;pointer-events:none;
+  background:linear-gradient(to left,rgba(255,255,255,.97) 72%,rgba(255,255,255,0));opacity:0;transition:opacity .15s;
+}
+.tsp-rail:hover::before,.tsp-rail:focus-within::before{opacity:1;}
+.tsp:has(.tsp-chat) .tsp-rail{opacity:0;pointer-events:none;} /* the docked chat sits over it */
+.tsp-main [id]{scroll-margin-top:32px;}
+.tsp-rail-ticks i{position:absolute;right:0;width:9px;height:1px;background:#d4d4d8;}
+.tsp-rail ul{list-style:none;margin:0;padding:0;}
+.tsp-rail-major{position:absolute;right:0;width:18px;height:1.5px;background:var(--ink);}
+.tsp .tsp-rail-label{
+  position:absolute;right:28px;transform:translateY(-50%);white-space:nowrap;padding:2px 0;
+  font-size:11px;color:var(--ink);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .15s;
+}
+.tsp-rail:hover .tsp-rail-label,.tsp-rail:focus-within .tsp-rail-label{opacity:1;pointer-events:auto;}
+.tsp .tsp-rail-label:hover,.tsp .tsp-rail-label:focus-visible{color:var(--blue);}
+.tsp-rail-now{position:absolute;right:0;width:24px;height:1.5px;background:var(--blue);transition:top .12s linear;}
+.tsp-rail-now span{position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--blue);transition:opacity .15s;}
+.tsp-rail:hover .tsp-rail-now span,.tsp-rail:focus-within .tsp-rail-now span{opacity:0;}
+
+/* ── Ask AI: button, docked panel, expanded modal ── */
+.tsp-askbtn{
+  position:fixed;right:24px;bottom:24px;z-index:30;width:84px;height:84px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  border:1px solid #3f3a33;border-radius:14px;background:#1c1a17;color:#fff;font-size:15px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.tsp-askbtn:hover{background:#000;}
+.tsp-chat{
+  position:fixed;right:24px;bottom:24px;z-index:40;
+  width:min(400px,calc(100vw - 32px));height:min(640px,calc(100vh - 48px));
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 16px 48px rgba(0,0,0,.18);overflow:hidden;
+}
+.tsp-chat.is-expanded{
+  right:auto;bottom:auto;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(1110px,calc(100vw - 64px));height:min(860px,calc(100vh - 64px));
+}
+.tsp-chat-backdrop{position:fixed;inset:0;z-index:39;background:rgba(24,24,27,.55);}
+.tsp-chat-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);}
+.tsp-chat-logo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;}
+.tsp-chat-head h2{flex:1;font-size:17px;font-weight:600;margin:0;}
+.tsp-chat-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:999px;background:#f4f4f5;color:var(--ink);cursor:pointer;}
+.tsp-chat-icon:hover{background:#e4e4e7;}
+.tsp-chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;}
+.tsp-chat-intro{font-size:13px;line-height:1.5;color:var(--muted);background:#f8f8f9;border-radius:8px;padding:10px 12px;margin:0;}
+.tsp .tsp-chat-intro a{color:var(--muted);}
+.tsp-chat-suggest .tsp-mono{font-size:10px;color:var(--muted);margin:4px 0 8px;}
+.tsp-chat-suggest .tsp-chip{text-align:left;line-height:1.4;border-radius:12px;}
+.tsp-chat-user{align-self:flex-end;max-width:85%;margin:0;padding:10px 12px;border-radius:14px 14px 4px 14px;background:var(--ink);color:#fff;font-size:14px;line-height:1.5;}
+.tsp-chat-ai{font-size:14px;line-height:1.6;color:var(--ink);}
+.tsp-chat-ai p{margin:0;}
+.tsp-chat-ai .tsp-ask-label{margin:14px 0 6px;}
+.tsp-chat-ai .tsp-chat-def{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f4f6fd;}
+.tsp-chat-typing{display:flex;gap:4px;margin:0;}
+.tsp-chat-typing i{width:6px;height:6px;border-radius:50%;background:#a1a1aa;animation:tsp-blink 1s infinite;}
+.tsp-chat-typing i:nth-child(2){animation-delay:.15s;}
+.tsp-chat-typing i:nth-child(3){animation-delay:.3s;}
+@keyframes tsp-blink{0%,80%,100%{opacity:.25;}40%{opacity:1;}}
+.tsp-chat-form{position:relative;margin:0 16px;padding:10px 50px 10px 12px;border:1px solid var(--line-2);border-radius:14px;}
+.tsp-chat-form:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);}
+.tsp .tsp-chat-form textarea:focus-visible{outline:none;}
+.tsp-chat-form textarea{display:block;width:100%;border:0;outline:none;resize:none;font:inherit;font-size:15px;line-height:1.5;background:transparent;margin:0;padding:0;}
+.tsp-chat-send{position:absolute;right:8px;bottom:8px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer;}
+.tsp-chat-send:disabled{background:#e4e4e7;color:#a1a1aa;cursor:default;}
+.tsp-chat-foot{font-size:10px;color:var(--muted);margin:8px 16px 12px;}
+@media (prefers-reduced-motion:reduce){.tsp-chat-typing i{animation:none;}.tsp-rail-now{transition:none;}}
 
 /* ── Narrower screens (desktop-first; mobile is out of scope) ── */
 @media (max-width:1100px){
   .tsp nav.tsp-nav{display:none;}
+}
+@media (max-width:900px){
+  .tsp-rail{display:none;}
+  .tsp-body{padding-right:32px;}
 }
 @media (max-width:760px){
   .tsp-strip,.tsp-header{padding-left:16px;padding-right:16px;}
