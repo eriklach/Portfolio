@@ -23,6 +23,14 @@ type Toolbar = { top: number; left: number; quote: string; row: string; example:
 
 const stop = (e: React.MouseEvent) => e.preventDefault(); // placeholder links in the prototype
 
+type TourKey = 'term' | 'highlight' | 'chat' | 'rail';
+const TOUR: { key: TourKey; label: string }[] = [
+  { key: 'term', label: 'Click a numbered term' },
+  { key: 'highlight', label: 'Highlight any text' },
+  { key: 'chat', label: 'Ask AI' },
+  { key: 'rail', label: 'Hover the page rail' },
+];
+
 // Sections shown in the page rail, in page order.
 const SECTIONS = [
   { id: 'technical-details', label: 'Technical details' },
@@ -55,6 +63,13 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
   const [followUp, setFollowUp] = useState(false);
   const [toolbar, setToolbar] = useState<Toolbar | null>(null);
 
+  // "Try it" guide: which features the visitor has tried, and demo triggers
+  const [tried, setTried] = useState<Record<TourKey, boolean>>({ term: false, highlight: false, chat: false, rail: false });
+  const [tourOpen, setTourOpen] = useState(true);
+  const [chatSignal, setChatSignal] = useState(0);
+  const [railDemo, setRailDemo] = useState(false);
+  const mark = useCallback((k: TourKey) => setTried((t) => (t[k] ? t : { ...t, [k]: true })), []);
+
   const rootRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const exampleRef = useRef<HTMLSpanElement>(null);
@@ -80,7 +95,7 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
     }
   }, [ask]);
 
-  const toggleTerm = (n: number) => setOpenTerm((cur) => (cur === n ? 0 : n));
+  const toggleTerm = (n: number) => { mark('term'); setOpenTerm((cur) => (cur === n ? 0 : n)); };
 
   /* ── Selection toolbar ── */
   const readSelection = useCallback(() => {
@@ -124,6 +139,7 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
   const openAsk = (mode: Ask['mode']) => {
     if (!toolbar) return;
     const { quote, row, example } = toolbar;
+    mark('highlight');
     focusCard.current = true;
     setFollowUp(false);
     setAsk(example ? { quote: EXAMPLE_QUOTE, row: 'intro', example: true, mode } : { quote, row, example: false, mode });
@@ -138,6 +154,37 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
     setAsk({ quote: EXAMPLE_QUOTE, row: 'intro', example: true, mode: 'Ask AI' });
     exampleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
+
+  /* ── "Try it" demos: each one shows the feature in action ── */
+  const demo: Record<TourKey, () => void> = {
+    term: () => {
+      document.querySelector('[data-row="intro"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      mark('term');
+      setOpenTerm(1);
+    },
+    highlight: () => {
+      const el = exampleRef.current;
+      if (!el) return;
+      setAsk((a) => (a && !pinned ? null : a));
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+        readSelection(); // shows the Explain / Ask about this toolbar; the visitor clicks it
+      }, 500);
+    },
+    chat: () => setChatSignal((n) => n + 1),
+    rail: () => {
+      mark('rail');
+      setRailDemo(true);
+      window.setTimeout(() => setRailDemo(false), 3500);
+    },
+  };
+  const triedCount = TOUR.filter((t) => tried[t.key]).length;
+  const nextStep = TOUR.find((t) => !tried[t.key])?.key;
 
   const togglePin = () => {
     const next = !pinned;
@@ -253,8 +300,33 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
       <div className="tsp-strip tsp-mono">
         <a href="/tailscalecasestudy" className="tsp-strip-back">← Case study</a>
         <span>Concept redesign by Erik Lachapelle · Not affiliated with Tailscale · Page copy from Tailscale Docs · AI answer is illustrative</span>
-        <button type="button" className="tsp-strip-try" onClick={showExample}>Try it: highlight any text, or click a numbered term</button>
       </div>
+
+      {tourOpen && (
+        <div className="tsp-tour" role="region" aria-label="Try the prototype">
+          <p className="tsp-tour-title"><b>Try it.</b> This page is an interactive prototype. Click a step to see it in action:</p>
+          <ol className="tsp-tour-steps">
+            {TOUR.map((t, i) => (
+              <li key={t.key}>
+                <button
+                  type="button"
+                  className={`tsp-tour-step${tried[t.key] ? ' is-done' : ''}${nextStep === t.key ? ' is-next' : ''}`}
+                  onMouseDown={t.key === 'highlight' ? stop : undefined}
+                  onClick={demo[t.key]}
+                >
+                  <span className="tsp-tour-n" aria-hidden="true">{tried[t.key] ? '✓' : i + 1}</span>
+                  {t.label}
+                  {tried[t.key] && <span className="tsp-sr"> (tried)</span>}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="tsp-tour-meta">
+            <span className="tsp-mono">{triedCount} of {TOUR.length} tried</span>
+            <button type="button" className="tsp-tour-close" onClick={() => setTourOpen(false)} aria-label="Hide tips">×</button>
+          </div>
+        </div>
+      )}
 
       <header className="tsp-header">
         <a href="#" onClick={stop} className="tsp-logo">
@@ -448,8 +520,14 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
         </div>
       )}
 
-      <PageRail sections={SECTIONS} />
-      <AskAIChat glossary={glossary} />
+      <PageRail sections={SECTIONS} demo={railDemo} onReveal={() => mark('rail')} />
+      <AskAIChat glossary={glossary} openSignal={chatSignal} onOpen={() => mark('chat')} />
+
+      {!tourOpen && (
+        <button type="button" className="tsp-tour-pill" onClick={() => setTourOpen(true)}>
+          Try it · {triedCount}/{TOUR.length}
+        </button>
+      )}
     </div>
   );
 }

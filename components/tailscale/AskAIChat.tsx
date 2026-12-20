@@ -17,7 +17,7 @@ const Logo = ({ size = 22 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="2.4" opacity=".35" /><circle cx="11" cy="3" r="2.4" opacity=".35" /><circle cx="19" cy="3" r="2.4" opacity=".35" /><circle cx="3" cy="11" r="2.4" /><circle cx="11" cy="11" r="2.4" /><circle cx="19" cy="11" r="2.4" /><circle cx="3" cy="19" r="2.4" opacity=".35" /><circle cx="11" cy="19" r="2.4" /><circle cx="19" cy="19" r="2.4" opacity=".35" /></g></svg>
 );
 
-export default function AskAIChat({ glossary }: { glossary: GlossaryEntry[] }) {
+export default function AskAIChat({ glossary, openSignal = 0, onOpen }: { glossary: GlossaryEntry[]; openSignal?: number; onOpen?: () => void }) {
   const byNum = Object.fromEntries(glossary.map((g) => [g.num, g])) as Record<number, GlossaryEntry>;
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -30,6 +30,12 @@ export default function AskAIChat({ glossary }: { glossary: GlossaryEntry[] }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
+
+  // Opened from outside (the "Try it" bar)
+  useEffect(() => { if (openSignal > 0) setOpen(true); }, [openSignal]);
+  const onOpenRef = useRef(onOpen);
+  onOpenRef.current = onOpen;
+  useEffect(() => { if (open) onOpenRef.current?.(); }, [open]);
 
   // Focus the input when the panel opens or changes size; return focus to the button on close.
   useEffect(() => {

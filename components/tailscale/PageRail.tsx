@@ -12,7 +12,7 @@ type Mark = Section & { pos: number; labelTop: number };
 const MINOR_TICKS = 56;
 const LABEL_GAP = 24; // min px between label rows so close sections don't overlap
 
-export default function PageRail({ sections }: { sections: Section[] }) {
+export default function PageRail({ sections, demo = false, onReveal }: { sections: Section[]; demo?: boolean; onReveal?: () => void }) {
   const railRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const [marks, setMarks] = useState<Mark[]>([]);
@@ -56,7 +56,7 @@ export default function PageRail({ sections }: { sections: Section[] }) {
   }, [sections]);
 
   return (
-    <nav className="tsp-rail" aria-label="On this page" ref={railRef}>
+    <nav className={`tsp-rail${demo ? ' is-demo' : ''}`} aria-label="On this page" ref={railRef} onMouseEnter={onReveal} onFocus={onReveal}>
       <div className="tsp-rail-ticks" aria-hidden="true">
         {Array.from({ length: MINOR_TICKS }, (_, i) => (
           <i key={i} style={{ top: `${(i / (MINOR_TICKS - 1)) * 100}%` }} />
