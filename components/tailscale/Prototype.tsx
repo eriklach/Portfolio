@@ -295,7 +295,7 @@ export default function Prototype({ glossary }: { glossary: GlossaryEntry[] }) {
   const exampleLit = !!ask?.example;
 
   return (
-    <div className="tsp" ref={rootRef}>
+    <div className={`tsp${tourOpen ? ' has-tour' : ''}`} ref={rootRef}>
       {/* Concept label strip */}
       <div className="tsp-strip tsp-mono">
         <a href="/tailscalecasestudy" className="tsp-strip-back">← Case study</a>

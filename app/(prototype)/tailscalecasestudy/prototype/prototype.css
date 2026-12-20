@@ -6,6 +6,7 @@ html{scroll-behavior:smooth;}
 body{margin:0;background:#fff;}
 
 .tsp{
+  --tsp-top:24px;
   --ink:#18181b; --ink-2:#3f3f46; --muted:#5b5b66; --line:#e4e4e7; --line-2:#d4d4d8;
   --blue:#2e5bd8; --blue-dark:#1d3f9e; --blue-wash:#dbe4fb; --amber:#b45309; --hl:#fde68a;
   position:relative;
@@ -14,6 +15,7 @@ body{margin:0;background:#fff;}
   -webkit-font-smoothing:antialiased;
   overflow-x:clip;
 }
+.tsp.has-tour{--tsp-top:88px;} /* height of the sticky Try it bar + a gap */
 .tsp *,.tsp *::before,.tsp *::after{box-sizing:border-box;}
 .tsp a{color:var(--blue);}
 .tsp a:hover{color:var(--blue-dark);}
@@ -60,7 +62,7 @@ body{margin:0;background:#fff;}
 .tsp-tour-close:hover{background:rgba(255,255,255,.28);}
 .tsp .tsp-tour :focus-visible{outline-color:#fff;}
 .tsp-tour-pill{
-  position:fixed;left:24px;bottom:24px;z-index:30;padding:12px 18px;border:0;border-radius:999px;
+  position:fixed;right:124px;bottom:44px;z-index:30;padding:12px 18px;border:0;border-radius:999px; /* beside Ask AI, clear of the sidebar */
   background:var(--blue);color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(46,91,216,.35);
 }
 .tsp-tour-pill:hover{background:var(--blue-dark);}
@@ -83,8 +85,9 @@ body{margin:0;background:#fff;}
 
 /* Sidebar (also resets the portfolio's global `nav` rule) */
 .tsp nav.tsp-nav{
-  position:static;inset:auto;z-index:auto;padding:0;display:block;background:none;
-  flex:0 0 220px;font-size:14px;line-height:1.5;
+  position:sticky;inset:auto;top:var(--tsp-top);z-index:auto;padding:0 4px 24px 0;display:block;background:none;
+  flex:0 0 220px;align-self:flex-start;max-height:calc(100vh - var(--tsp-top));overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;font-size:14px;line-height:1.5;
 }
 .tsp-nav ul{list-style:none;margin:0;}
 .tsp-nav-current{font-size:11px;color:var(--ink);margin:0 0 12px;}
@@ -207,26 +210,29 @@ body{margin:0;background:#fff;}
 .tsp-wide{max-width:1008px;margin-top:16px;}
 
 /* ── Page rail: progress by default, section names on hover/focus ── */
-.tsp-rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);height:min(62vh,560px);width:40px;z-index:35;}
+/* Anchored above the Ask AI button; the height cap keeps its top clear of the page header */
+.tsp-rail{position:fixed;right:18px;bottom:140px;height:clamp(120px,calc(100vh - 380px),560px);width:40px;z-index:35;}
 .tsp-rail::before{
-  content:'';position:absolute;top:-28px;bottom:-28px;right:-18px;width:320px;pointer-events:none;
-  background:linear-gradient(to left,rgba(255,255,255,.97) 72%,rgba(255,255,255,0));opacity:0;transition:opacity .15s;
+  /* Backdrop doubles as the hover zone, so the gaps between labels keep the rail open */
+  content:'';position:absolute;top:-28px;bottom:-28px;right:-18px;width:320px;
+  background:linear-gradient(to left,rgba(255,255,255,.97) 72%,rgba(255,255,255,0));
+  opacity:0;visibility:hidden;transition:opacity .15s .35s,visibility 0s .5s;
 }
-.tsp-rail:hover::before,.tsp-rail:focus-within::before,.tsp-rail.is-demo::before{opacity:1;}
+.tsp-rail:hover::before,.tsp-rail:focus-within::before,.tsp-rail.is-demo::before{opacity:1;visibility:visible;transition-delay:0s;}
 .tsp:has(.tsp-chat) .tsp-rail{opacity:0;pointer-events:none;} /* the docked chat sits over it */
-.tsp-main [id]{scroll-margin-top:96px;} /* clears the sticky Try it bar */
+.tsp-main [id]{scroll-margin-top:calc(var(--tsp-top) + 8px);} /* clears the sticky Try it bar */
 .tsp-rail-ticks i{position:absolute;right:0;width:9px;height:1px;background:#d4d4d8;}
 .tsp-rail ul{list-style:none;margin:0;padding:0;}
 .tsp-rail-major{position:absolute;right:0;width:18px;height:1.5px;background:var(--ink);}
 .tsp .tsp-rail-label{
   position:absolute;right:28px;transform:translateY(-50%);white-space:nowrap;padding:2px 0;
-  font-size:11px;color:var(--ink);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .15s;
+  font-size:11px;color:var(--ink);text-decoration:none;opacity:0;visibility:hidden;transition:opacity .15s .35s,visibility 0s .5s;
 }
-.tsp-rail:hover .tsp-rail-label,.tsp-rail:focus-within .tsp-rail-label,.tsp-rail.is-demo .tsp-rail-label{opacity:1;pointer-events:auto;}
+.tsp-rail:hover .tsp-rail-label,.tsp-rail:focus-within .tsp-rail-label,.tsp-rail.is-demo .tsp-rail-label{opacity:1;visibility:visible;transition-delay:0s;}
 .tsp .tsp-rail-label:hover,.tsp .tsp-rail-label:focus-visible{color:var(--blue);}
 .tsp-rail-now{position:absolute;right:0;width:24px;height:1.5px;background:var(--blue);transition:top .12s linear;}
-.tsp-rail-now span{position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--blue);transition:opacity .15s;}
-.tsp-rail:hover .tsp-rail-now span,.tsp-rail:focus-within .tsp-rail-now span,.tsp-rail.is-demo .tsp-rail-now span{opacity:0;}
+.tsp-rail-now span{position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--blue);transition:opacity .15s .35s;}
+.tsp-rail:hover .tsp-rail-now span,.tsp-rail:focus-within .tsp-rail-now span,.tsp-rail.is-demo .tsp-rail-now span{opacity:0;transition-delay:0s;}
 
 /* ── Ask AI: button, docked panel, expanded modal ── */
 .tsp-askbtn{
